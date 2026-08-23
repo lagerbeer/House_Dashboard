@@ -7,12 +7,14 @@ const FIELDS_BY_TYPE = {
   numeric: [
     { key: 'label', label: 'Label', type: 'text' },
     { key: 'topic', label: 'MQTT Topic', type: 'text', full: true },
+    { key: 'jsonPath', label: 'JSON field (optional, e.g. ounces)', type: 'text', full: true },
     { key: 'unit', label: 'Unit (e.g. °C)', type: 'text' },
     { key: 'decimals', label: 'Decimals', type: 'number' },
   ],
   gauge: [
     { key: 'label', label: 'Label', type: 'text' },
     { key: 'topic', label: 'MQTT Topic', type: 'text', full: true },
+    { key: 'jsonPath', label: 'JSON field (optional, e.g. ounces)', type: 'text', full: true },
     { key: 'min', label: 'Min', type: 'number' },
     { key: 'max', label: 'Max', type: 'number' },
     { key: 'unit', label: 'Unit', type: 'text' },
@@ -20,6 +22,7 @@ const FIELDS_BY_TYPE = {
   status: [
     { key: 'label', label: 'Label', type: 'text' },
     { key: 'topic', label: 'MQTT Topic', type: 'text', full: true },
+    { key: 'jsonPath', label: 'JSON field (optional)', type: 'text', full: true },
     { key: 'onValue', label: 'Payload meaning "on"', type: 'text' },
   ],
   control: [
@@ -30,6 +33,7 @@ const FIELDS_BY_TYPE = {
     { key: 'onLabel', label: 'ON button text', type: 'text' },
     { key: 'offLabel', label: 'OFF button text', type: 'text' },
     { key: 'stateTopic', label: 'State topic (optional)', type: 'text', full: true },
+    { key: 'stateJsonPath', label: 'State JSON field (optional)', type: 'text', full: true },
     { key: 'stateOnValue', label: 'State payload meaning "on"', type: 'text' },
   ],
 };

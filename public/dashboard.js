@@ -107,14 +107,31 @@ function renderSquares(widgets) {
   }
 }
 
+// Pulls a single field out of a JSON payload via a dot path (e.g. "ounces",
+// or "nested.field"). If jsonPath isn't set, or the payload isn't valid
+// JSON, the raw payload is used as-is -- so plain non-JSON topics keep
+// working unchanged.
+function extractValue(payload, jsonPath) {
+  if (!jsonPath) return payload;
+  try {
+    const obj = JSON.parse(payload);
+    const val = jsonPath.split('.').reduce((acc, key) => (acc == null ? undefined : acc[key]), obj);
+    return val === undefined || val === null ? payload : String(val);
+  } catch {
+    return payload;
+  }
+}
+
 function applyValue(widget, els, payload) {
   if (widget.type === 'numeric') {
-    const num = Number(payload);
-    els.value.textContent = Number.isFinite(num) ? num.toFixed(widget.decimals ?? 1) : payload;
+    const value = extractValue(payload, widget.jsonPath);
+    const num = Number(value);
+    els.value.textContent = Number.isFinite(num) ? num.toFixed(widget.decimals ?? 1) : value;
   }
 
   if (widget.type === 'gauge') {
-    const num = Number(payload);
+    const value = extractValue(payload, widget.jsonPath);
+    const num = Number(value);
     const min = widget.min ?? 0;
     const max = widget.max ?? 100;
     const pct = Number.isFinite(num) ? Math.max(0, Math.min(100, ((num - min) / (max - min)) * 100)) : 0;
@@ -123,14 +140,16 @@ function applyValue(widget, els, payload) {
   }
 
   if (widget.type === 'status') {
-    const isOn = payload === (widget.onValue ?? 'ON');
+    const value = extractValue(payload, widget.jsonPath);
+    const isOn = value === (widget.onValue ?? 'ON');
     els.dot.classList.toggle('on', isOn);
     els.dot.classList.toggle('off', !isOn);
-    els.text.textContent = payload;
+    els.text.textContent = value;
   }
 
   if (widget.type === 'control' && widget.stateTopic) {
-    const isOn = payload === (widget.stateOnValue ?? widget.onPayload ?? 'ON');
+    const value = extractValue(payload, widget.stateJsonPath);
+    const isOn = value === (widget.stateOnValue ?? widget.onPayload ?? 'ON');
     els.onBtn.classList.toggle('active-on', isOn);
     els.offBtn.classList.toggle('active-off', !isOn);
   }
