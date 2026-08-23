@@ -1,0 +1,16 @@
+[Unit]
+Description=Pi Kiosk Dashboard backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/dashboard
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=3
+Environment=PORT=3000
+
+[Install]
+WantedBy=multi-user.target

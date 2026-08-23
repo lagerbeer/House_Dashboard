@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Dashboard Settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>Dashboard Settings</h1>
+      <a href="/" class="back-link">&larr; Back to dashboard</a>
+    </div>
+
+    <div id="saveBar" class="save-bar">
+      <button id="saveBtn">Save changes</button>
+      <span id="saveStatus"></span>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="mqtt" role="tab">MQTT Broker</button>
+      <button class="tab-btn" data-tab="cameras" role="tab">Cameras</button>
+      <button class="tab-btn" data-tab="square0" role="tab">Left Square</button>
+      <button class="tab-btn" data-tab="square1" role="tab">Right Square</button>
+    </div>
+
+    <section class="panel tab-panel active" data-panel="mqtt">
+      <h2>MQTT Broker</h2>
+      <div id="mqttStatusLine" class="status-line">status: unknown</div>
+      <div class="form-grid">
+        <label>Host <input id="mqttHost" placeholder="192.168.0.50" /></label>
+        <label>Port <input id="mqttPort" type="number" placeholder="1883" /></label>
+        <label>Username <input id="mqttUser" /></label>
+        <label>Password <input id="mqttPass" type="password" /></label>
+        <label class="checkbox"><input id="mqttTls" type="checkbox" /> Use TLS (mqtts)</label>
+      </div>
+    </section>
+
+    <section class="panel tab-panel" data-panel="cameras">
+      <h2>Cameras</h2>
+      <div id="cameraList"></div>
+    </section>
+
+    <section class="panel tab-panel" data-panel="square0">
+      <h2>Left MQTT Square (4 widgets)</h2>
+      <div id="square0List" class="widget-list"></div>
+    </section>
+
+    <section class="panel tab-panel" data-panel="square1">
+      <h2>Right MQTT Square (4 widgets)</h2>
+      <div id="square1List" class="widget-list"></div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

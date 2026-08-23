@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="mqtt-indicator" id="mqttIndicator" title="MQTT status"></div>
+    <a class="gear-link" href="/settings.html" title="Settings">&#9881;</a>
+  </div>
+
+  <div class="grid">
+    <div class="cell cam-cell" id="cam0"></div>
+    <div class="cell widget-square" id="square0"></div>
+    <div class="cell cam-cell" id="cam1"></div>
+    <div class="cell widget-square" id="square1"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
