@@ -6,6 +6,8 @@ gauge, status, control) on the right. Everything is configured from a web
 settings page — no camera URLs, broker credentials, or widget topics are
 hardcoded.
 
+![Kiosk dashboard: camera tiles (hidden here for privacy) beside live sensor tiles with trend lines](docs/dashboard.png)
+
 ## Architecture
 
 - **`server/`** — Node/Express + Socket.IO backend. Bridges the browser to an
