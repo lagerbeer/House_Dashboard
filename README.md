@@ -69,3 +69,7 @@ your network to configure the MQTT broker, camera RTSP URLs, and widgets.
 - The kiosk page refreshes its camera iframes every 5 minutes as a
   self-healing measure, since MediaMTX's built-in WebRTC player page doesn't
   reconnect on its own if the connection drops.
+
+## License
+
+[MIT](LICENSE) © 2026 lagerbeer
